@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cyber Hunter Master Mind</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">[ CH ]</span>
+    <span class="brand-name">CYBER&nbsp;HUNTER&nbsp;<i>master_mind</i></span>
+  </div>
+  <div class="status">
+    <span class="ws-led" id="ws-led" data-testid="ws-led"></span>
+    <span id="ws-status" data-testid="ws-status">connecting…</span>
+    <span class="sep">·</span>
+    <span id="clock"></span>
+  </div>
+</header>
+
+<section class="control-deck">
+  <div class="control-card">
+    <label class="lbl">target_domain</label>
+    <div class="target-row">
+      <input id="domain-input" data-testid="domain-input" type="text" placeholder="example.com" autocomplete="off"/>
+      <select id="intensity-select" data-testid="intensity-select">
+        <option value="quick">quick</option>
+        <option value="balanced" selected>balanced</option>
+        <option value="deep">deep</option>
+      </select>
+      <button id="start-scan-btn" data-testid="start-scan-btn">▶ INITIATE&nbsp;RECON</button>
+    </div>
+    <div class="hint" id="domain-hint"></div>
+  </div>
+
+  <div class="counters">
+    <div class="counter"><div class="ck">subdomains</div><div class="cv" id="c-subdomain" data-testid="c-subdomain">0</div></div>
+    <div class="counter"><div class="ck">endpoints</div><div class="cv" id="c-endpoint" data-testid="c-endpoint">0</div></div>
+    <div class="counter"><div class="ck">ip&nbsp;addrs</div><div class="cv" id="c-ip" data-testid="c-ip">0</div></div>
+    <div class="counter"><div class="ck">tech</div><div class="cv" id="c-technology" data-testid="c-technology">0</div></div>
+    <div class="counter"><div class="ck">ports</div><div class="cv" id="c-port" data-testid="c-port">0</div></div>
+    <div class="counter"><div class="ck">vulns</div><div class="cv" id="c-vulnerability" data-testid="c-vulnerability">0</div></div>
+    <div class="counter total"><div class="ck">total&nbsp;findings</div><div class="cv" id="c-total" data-testid="c-total">0</div></div>
+  </div>
+</section>
+
+<main class="grid">
+
+  <section class="panel stream-panel">
+    <header class="panel-head">
+      <h2>live_stream</h2>
+      <div class="actions">
+        <input id="filter-input" placeholder="filter… (regex)" data-testid="filter-input"/>
+        <button id="clear-stream-btn" data-testid="clear-stream-btn">clear</button>
+      </div>
+    </header>
+    <div class="stream" id="stream" data-testid="stream"></div>
+  </section>
+
+  <section class="panel tools-panel">
+    <header class="panel-head"><h2>tool_pipeline</h2></header>
+    <div class="tools" id="tools" data-testid="tools-list"></div>
+  </section>
+
+  <section class="panel scan-meta">
+    <header class="panel-head"><h2>active_scan</h2></header>
+    <div class="meta" id="scan-meta" data-testid="scan-meta">
+      <div class="row"><span>scan_id</span><b id="m-scan">—</b></div>
+      <div class="row"><span>domain</span><b id="m-domain">—</b></div>
+      <div class="row"><span>status</span><b id="m-status">idle</b></div>
+      <div class="row"><span>started</span><b id="m-started">—</b></div>
+    </div>
+    <div class="exports">
+      <button id="export-json-btn" data-testid="export-json-btn" disabled>JSON</button>
+      <button id="export-csv-btn" data-testid="export-csv-btn" disabled>CSV</button>
+      <button id="export-html-btn" data-testid="export-html-btn" disabled>HTML</button>
+    </div>
+  </section>
+
+</main>
+
+<section class="categories">
+  <header class="panel-head">
+    <h2>categorized_findings</h2>
+    <div class="actions">
+      <input id="cat-search" placeholder="search across all categories…" data-testid="cat-search"/>
+    </div>
+  </header>
+  <div class="cat-grid" id="cat-grid" data-testid="cat-grid"></div>
+</section>
+
+<footer class="footer">
+  <span>cyber_hunter::master_mind</span>
+  <span class="dim">— autonomous recon · 100% free toolchain · no_api_no_login</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

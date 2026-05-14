@@ -1,0 +1,15 @@
+master_database.sqlite
+master_database.sqlite-*
+results/
+scans/
+logs/
+venv/
+tools/
+bin/
+*.pem
+*.deb
+*.tgz
+*.zip
+__pycache__/
+*.pyc
+.env
