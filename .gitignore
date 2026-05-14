@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv
+
+# Project data
+results/
+scans/
+logs/
+master_database.sqlite
+master_database.sqlite-journal
+*.log
+
+# Wordlists (downloaded on install)
+wordlists/
+tools/
+bin/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets / local config
+.env
+*.pem
+*.key
+secrets/
+config.local.*
