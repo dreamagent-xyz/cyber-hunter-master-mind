@@ -1,0 +1,17 @@
+[Unit]
+Description=Cyber Hunter Master Mind Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/cyber_hunter
+Environment="PATH=/usr/local/go/bin:/home/ubuntu/go/bin:/home/ubuntu/cyber_hunter/bin:/usr/local/bin:/usr/bin:/bin:/home/ubuntu/.local/bin"
+ExecStart=/home/ubuntu/cyber_hunter/venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8975 --log-level info
+Restart=always
+RestartSec=3
+StandardOutput=append:/home/ubuntu/cyber_hunter/logs/service.log
+StandardError=append:/home/ubuntu/cyber_hunter/logs/service.err.log
+
+[Install]
+WantedBy=multi-user.target
