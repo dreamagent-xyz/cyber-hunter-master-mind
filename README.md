@@ -96,7 +96,7 @@ A blazing-fast, fully autonomous recon dashboard that orchestrates **100+ indust
 ### 1. Clone & install (one-shot installer)
 
 ```bash
-git clone https://github.com/vikrant-project/cyber-hunter-master-mind.git
+git clone https://github.com/dreamagent-xyz/cyber-hunter-master-mind.git
 cd cyber-hunter-master-mind
 chmod +x install.sh
 ./install.sh
